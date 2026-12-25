@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>NEXO X — Enquiries Admin</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="adm-header">
+      <a href="/" class="adm-brand" aria-label="Back to NEXO X website">
+        <span>NEXO <strong>X</strong></span>
+        <span class="adm-tag">Admin</span>
+      </a>
+      <div class="adm-header-actions">
+        <a href="/" class="adm-ghost-link">View Site ↗</a>
+        <button type="button" class="adm-btn adm-btn-ghost" id="btn-logout" hidden>
+          Sign Out
+        </button>
+      </div>
+    </header>
+
+    <main class="adm-main">
+      <!-- Config Diagnostic Banner (shows honest flags only) -->
+      <div class="adm-banner" id="config-banner" hidden></div>
+
+      <!-- Password Login View -->
+      <section class="adm-login-wrap" id="login-view" aria-labelledby="login-title">
+        <div class="adm-login-card">
+          <p class="adm-eyebrow">Protected Access</p>
+          <h1 class="adm-login-title" id="login-title">Enquiry Console</h1>
+          <p class="adm-login-copy">
+            Sign in with your server-configured administrator password to view, search,
+            and manage NEXO X enquiries.
+          </p>
+
+          <form id="login-form" class="adm-login-form">
+            <label for="admin-password" class="adm-label">Admin Password</label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            />
+            <button type="submit" class="adm-btn adm-btn-primary" id="btn-login">
+              Sign In
+            </button>
+            <p class="adm-form-error" id="login-error" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard View -->
+      <section class="adm-dashboard" id="dashboard-view" hidden>
+        <div class="adm-dash-head">
+          <div>
+            <p class="adm-eyebrow">Enquiry Management</p>
+            <h1 class="adm-dash-title">Client Briefs</h1>
+          </div>
+          <button type="button" class="adm-btn adm-btn-ghost" id="btn-refresh">
+            Refresh
+          </button>
+        </div>
+
+        <!-- Status Metric Strip -->
+        <div class="adm-stats" aria-label="Enquiry counts by status">
+          <div class="adm-stat">
+            <span class="adm-stat-label">Total</span>
+            <span class="adm-stat-val" id="count-total">0</span>
+          </div>
+          <div class="adm-stat">
+            <span class="adm-stat-label">New</span>
+            <span class="adm-stat-val" id="count-new">0</span>
+          </div>
+          <div class="adm-stat">
+            <span class="adm-stat-label">Contacted</span>
+            <span class="adm-stat-val" id="count-contacted">0</span>
+          </div>
+          <div class="adm-stat">
+            <span class="adm-stat-label">In Progress</span>
+            <span class="adm-stat-val" id="count-progress">0</span>
+          </div>
+          <div class="adm-stat">
+            <span class="adm-stat-label">Completed</span>
+            <span class="adm-stat-val" id="count-completed">0</span>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="adm-toolbar">
+          <div class="adm-search-wrap">
+            <label for="search-input" class="sr-only">Search enquiries</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search name, company, email, phone, service..."
+            />
+          </div>
+          <div class="adm-filters" role="tablist" aria-label="Filter by status">
+            <button type="button" class="adm-filter is-active" data-status="">All</button>
+            <button type="button" class="adm-filter" data-status="New">New</button>
+            <button type="button" class="adm-filter" data-status="Contacted">Contacted</button>
+            <button type="button" class="adm-filter" data-status="In Progress">In Progress</button>
+            <button type="button" class="adm-filter" data-status="Completed">Completed</button>
+          </div>
+        </div>
+
+        <p class="adm-feedback" id="dash-feedback" role="status" aria-live="polite" hidden></p>
+
+        <!-- Enquiries Table -->
+        <div class="adm-table-wrap">
+          <table class="adm-table" aria-label="Submitted enquiries">
+            <thead>
+              <tr>
+                <th>Submitted</th>
+                <th>Client / Company</th>
+                <th>Contact</th>
+                <th>Service</th>
+                <th>Timeline / Budget</th>
+                <th>Email Alert</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="enquiries-tbody"></tbody>
+          </table>
+          <div class="adm-empty" id="empty-state" hidden>
+            No enquiries found. Real submissions saved to Supabase will appear here.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full Enquiry Detail Dialog -->
+    <dialog class="adm-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <div class="adm-dialog-head">
+        <div>
+          <p class="adm-eyebrow" id="detail-date"></p>
+          <h2 class="adm-dialog-title" id="detail-title"></h2>
+        </div>
+        <button type="button" class="adm-close" id="btn-close-detail" aria-label="Close">×</button>
+      </div>
+      <dl class="adm-detail-grid" id="detail-grid"></dl>
+      <div class="adm-detail-desc">
+        <span class="adm-label">Project Description</span>
+        <p id="detail-description"></p>
+      </div>
+      <div class="adm-dialog-foot">
+        <select id="detail-status" class="adm-status-select" aria-label="Update status">
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button type="button" class="adm-btn adm-btn-danger" id="btn-delete">
+          Delete Enquiry
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>
+

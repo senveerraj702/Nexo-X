@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Update the host below once the final production domain is live.
+Sitemap: /sitemap.xml
+

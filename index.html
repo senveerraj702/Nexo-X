@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#030305" />
+    <title>NEXO X | Digital Experiences &amp; Technology</title>
+    <meta
+      name="description"
+      content="NEXO X creates premium digital experiences, modern websites and innovative technology solutions for businesses."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NEXO X | Digital Experiences &amp; Technology" />
+    <meta
+      property="og:description"
+      content="NEXO X creates premium digital experiences, modern websites and innovative technology solutions for businesses."
+    />
+    <meta property="og:image" content="/projects/namo-hotels-suite.jpg" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NEXO X | Digital Experiences &amp; Technology" />
+    <meta
+      name="twitter:description"
+      content="NEXO X creates premium digital experiences, modern websites and innovative technology solutions for businesses."
+    />
+    <meta name="twitter:image" content="/projects/namo-hotels-suite.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Minimal Initial Loading State -->
+    <div class="page-loader" id="page-loader" aria-hidden="true">
+      <div class="loader-inner">
+        <span class="loader-brand">NEXO <span>X</span></span>
+        <span class="loader-track"><span class="loader-bar"></span></span>
+      </div>
+    </div>
+
+    <!-- Fixed Full-Viewport 3D Stage -->
+    <div class="canvas-stage" aria-hidden="true">
+      <canvas id="nexo-canvas"></canvas>
+      <div class="canvas-vignette"></div>
+      <div class="canvas-fallback" id="canvas-fallback"></div>
+    </div>
+
+    <!-- Subtle top scroll hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Minimal Fixed Header -->
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#hero" aria-label="NEXO X home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 4.5C7.6 4.5 9.8 8.3 12 12C14.2 15.7 16.4 19.5 20 19.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20 4.5C16.4 4.5 14.2 8.3 12 12C9.8 15.7 7.6 19.5 4 19.5"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-opacity="0.58"
+            />
+          </svg>
+        </span>
+        <span class="brand-wordmark">NEXO <span>X</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about" data-nav-link="about">About</a>
+        <a href="#services" data-nav-link="services">Services</a>
+        <a href="#works" data-nav-link="works">Works</a>
+        <a href="#contact" data-nav-link="contact">Contact</a>
+        <button
+          type="button"
+          class="motion-toggle"
+          id="motion-toggle"
+          aria-label="Pause ambient sculpture motion"
+        >
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span id="motion-label">Pause</span>
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-line" aria-hidden="true"></span>
+          <span class="menu-line" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Animated Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="mobile-nav-backdrop" data-close-menu></div>
+      <nav class="mobile-nav-panel" aria-label="Mobile navigation">
+        <div class="mobile-nav-links">
+          <a href="#about" data-mobile-link><span>01</span>About</a>
+          <a href="#services" data-mobile-link><span>02</span>Services</a>
+          <a href="#works" data-mobile-link><span>03</span>Works</a>
+          <a href="#contact" data-mobile-link><span>04</span>Contact</a>
+        </div>
+        <div class="mobile-nav-footer">
+          <a href="mailto:senveerraj702@gmail.com">senveerraj702@gmail.com</a>
+          <a href="https://wa.me/917378269367" target="_blank" rel="noopener noreferrer">+91 7378269367</a>
+          <a href="https://www.linkedin.com/in/veerraj-sen-811265328/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="main-content">
+      <!-- SECTION 01: HERO -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">01 / Monolithic Form</p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line">NEXO</span>
+            <span class="title-line title-accent">X</span>
+          </h1>
+          <p class="hero-subtitle">
+            An interlocking sculpture cast in mirror-black chrome and brushed
+            silver — calibrated to move with light, gravity, and gaze.
+          </p>
+          <div class="hero-actions">
+            <a href="#sculpture" class="btn btn-primary magnetic">
+              <span>Explore Form</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 3v10m0 0l-4-4m4 4l4-4"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost magnetic">
+              Private Commission
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="spec-strip" aria-label="Sculpture specifications">
+            <div class="spec-item">
+              <span class="spec-key">Alloy</span>
+              <span class="spec-val">316L / PVD Obsidian</span>
+            </div>
+            <div class="spec-divider" aria-hidden="true"></div>
+            <div class="spec-item">
+              <span class="spec-key">Edition</span>
+              <span class="spec-val">01 of 12</span>
+            </div>
+            <div class="spec-divider" aria-hidden="true"></div>
+            <div class="spec-item">
+              <span class="spec-key">Tilt</span>
+              <span class="spec-val" id="telemetry-angle">00.0° / 00.0°</span>
+            </div>
+          </div>
+
+          <a href="#about" class="scroll-cue" aria-label="Scroll to About NEXO X section">
+            <span class="scroll-cue-text">Scroll</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION: ABOUT NEXO X -->
+      <section class="editorial-section about-section" id="about" aria-labelledby="about-title">
+        <div class="editorial-shell">
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="eyebrow reveal-block">About NEXO X</p>
+              <h2 class="editorial-headline reveal-block" id="about-title">
+                <span>WE THINK</span>
+                <span class="headline-chrome">BEYOND DIGITAL.</span>
+              </h2>
+              <p class="editorial-lead reveal-block">
+                NEXO X is a digital technology studio focused on creating meaningful
+                digital experiences, powerful websites and innovative technology
+                solutions for modern businesses.
+              </p>
+            </div>
+
+            <!-- Subtle 3D Metallic Editorial Visual -->
+            <div class="about-visual reveal-block" aria-hidden="true">
+              <div class="chrome-artifact" id="chrome-artifact">
+                <div class="artifact-halo"></div>
+                <div class="artifact-ring artifact-ring-outer"></div>
+                <div class="artifact-ring artifact-ring-mid"></div>
+                <div class="artifact-disc">
+                  <div class="artifact-specular"></div>
+                  <div class="artifact-core"></div>
+                  <svg class="artifact-glyph" viewBox="0 0 120 120" fill="none">
+                    <path
+                      d="M24 26C42 26 51 44 60 60C69 76 78 94 96 94"
+                      stroke="url(#chrome-stroke-a)"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M96 26C78 26 69 44 60 60C51 76 42 94 24 94"
+                      stroke="url(#chrome-stroke-b)"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <defs>
+                      <linearGradient id="chrome-stroke-a" x1="24" y1="26" x2="96" y2="94" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+                        <stop offset="0.5" stop-color="#8b929f" stop-opacity="0.7" />
+                        <stop offset="1" stop-color="#f2f4f8" stop-opacity="0.95" />
+                      </linearGradient>
+                      <linearGradient id="chrome-stroke-b" x1="96" y1="26" x2="24" y2="94" gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#d4d9e2" stop-opacity="0.75" />
+                        <stop offset="0.5" stop-color="#3c404a" stop-opacity="0.45" />
+                        <stop offset="1" stop-color="#e5e9f0" stop-opacity="0.85" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="artifact-caption">
+                  <span>NX / PHILOSOPHY</span>
+                  <span>360° PRECISION</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Three Pillars -->
+          <div class="pillars-grid" role="list" aria-label="NEXO X philosophy pillars">
+            <article class="pillar-item reveal-block" role="listitem">
+              <span class="pillar-index">01</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">OUR VISION</h3>
+                <p class="pillar-text">
+                  To shape the future through creative thinking and technology.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item reveal-block" role="listitem">
+              <span class="pillar-index">02</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">OUR MISSION</h3>
+                <p class="pillar-text">
+                  To help businesses build stronger digital identities and experiences.
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-item reveal-block" role="listitem">
+              <span class="pillar-index">03</span>
+              <div class="pillar-content">
+                <h3 class="pillar-title">OUR APPROACH</h3>
+                <p class="pillar-text">
+                  Combining design, technology and innovation to create purposeful solutions.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: OUR SERVICES -->
+      <section class="editorial-section services-section" id="services" aria-labelledby="services-title">
+        <div class="editorial-shell services-layout">
+          <div class="services-aside">
+            <div class="services-aside-sticky">
+              <p class="eyebrow reveal-block">Our Services</p>
+              <h2 class="editorial-headline services-headline reveal-block" id="services-title">
+                <span>WHAT WE</span>
+                <span class="headline-chrome">CREATE.</span>
+              </h2>
+              <p class="editorial-lead services-lead reveal-block">
+                From digital foundations to extraordinary experiences.
+              </p>
+
+              <!-- Minimal active service metallic index preview -->
+              <div class="service-preview reveal-block">
+                <div class="service-preview-stage" aria-hidden="true">
+                  <div class="preview-orb"></div>
+                  <div class="preview-glyph-wrap" id="service-preview-glyph">
+                    <span class="preview-ring"></span>
+                    <span class="preview-ring preview-ring-inner"></span>
+                    <span class="preview-num" id="service-preview-num">01</span>
+                  </div>
+                </div>
+                <div class="service-preview-meta">
+                  <span class="spec-key">Selected Discipline</span>
+                  <span class="service-preview-name" id="service-preview-name">
+                    Website Design &amp; Development
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="services-ledger" aria-label="NEXO X services">
+            <li class="service-row is-active reveal-block" data-service-index="01" data-service-name="Website Design & Development" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">01</span>
+              <div class="service-body">
+                <h3 class="service-name">WEBSITE DESIGN &amp; DEVELOPMENT</h3>
+                <p class="service-desc">
+                  Modern, responsive and high-performance websites.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="02" data-service-name="3D Web Experiences" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">02</span>
+              <div class="service-body">
+                <h3 class="service-name">3D WEB EXPERIENCES</h3>
+                <p class="service-desc">
+                  Immersive interactive websites and custom 3D environments.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="03" data-service-name="E-Commerce Solutions" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">03</span>
+              <div class="service-body">
+                <h3 class="service-name">E-COMMERCE SOLUTIONS</h3>
+                <p class="service-desc">
+                  Online stores and digital shopping experiences.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="04" data-service-name="Digital Marketing" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">04</span>
+              <div class="service-body">
+                <h3 class="service-name">DIGITAL MARKETING</h3>
+                <p class="service-desc">
+                  Strategic digital campaigns, social media management and online brand growth.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="05" data-service-name="SEO & Brand Identity" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">05</span>
+              <div class="service-body">
+                <h3 class="service-name">SEO &amp; BRAND IDENTITY</h3>
+                <p class="service-desc">
+                  Search engine optimization, visual identity and brand positioning.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="06" data-service-name="AI Solutions" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">06</span>
+              <div class="service-body">
+                <h3 class="service-name">AI SOLUTIONS</h3>
+                <p class="service-desc">
+                  AI-powered applications, intelligent automation and custom AI integrations.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+
+            <li class="service-row reveal-block" data-service-index="07" data-service-name="Custom Software" tabindex="0">
+              <div class="service-row-sweep" aria-hidden="true"></div>
+              <span class="service-index">07</span>
+              <div class="service-body">
+                <h3 class="service-name">CUSTOM SOFTWARE</h3>
+                <p class="service-desc">
+                  Tailored software, web applications and digital business solutions.
+                </p>
+              </div>
+              <span class="service-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path d="M5 13L13 5m0 0H6.5M13 5v6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION: SELECTED WORKS -->
+      <section class="editorial-section works-section" id="works" aria-labelledby="works-title">
+        <div class="editorial-shell">
+          <header class="works-header">
+            <div class="works-header-main">
+              <p class="eyebrow reveal-block">Selected Works</p>
+              <h2 class="editorial-headline works-headline reveal-block" id="works-title">
+                <span>IDEAS INTO</span>
+                <span class="headline-chrome">EXPERIENCES.</span>
+              </h2>
+            </div>
+            <p class="editorial-lead works-lead reveal-block">
+              A selection of digital experiences, creative solutions and technology projects.
+            </p>
+          </header>
+
+          <!-- Featured Editorial Project Stack -->
+          <div class="works-showcase" id="works-showcase">
+            <!-- PROJECT 01 — NAMO HOTELS & TRAVELS -->
+            <article
+              class="work-feature work-feature-primary reveal-block"
+              data-project-id="namo-hotels-travels"
+            >
+              <button
+                type="button"
+                class="work-media-frame cursor-track"
+                data-cursor-label="CASE STUDY"
+                data-open-case-study="namo-hotels-travels"
+                aria-label="Open Namo Hotels & Travels case study"
+              >
+                <div class="work-media-inner">
+                  <img
+                    src="/projects/namo-hotels-suite.jpg"
+                    alt="Namo Hotels & Travels editorial hospitality suite visual overlooking misty mountains"
+                    class="work-media-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="work-media-scrim" aria-hidden="true"></div>
+                </div>
+                <div class="work-media-overlay">
+                  <span class="work-badge">01 / Featured</span>
+                  <span class="work-preview-note">Editorial Preview · Hospitality</span>
+                </div>
+              </button>
+
+              <div class="work-meta-grid">
+                <div class="work-identity">
+                  <p class="work-category">Travel &amp; Hospitality Website</p>
+                  <h3 class="work-title">NAMO HOTELS &amp; TRAVELS</h3>
+                </div>
+
+                <div class="work-details">
+                  <p class="work-desc">
+                    A digital platform designed to showcase hospitality and travel services
+                    with a modern user experience.
+                  </p>
+
+                  <ul class="work-tech-list" aria-label="Technologies used">
+                    <li>Vercel</li>
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>Supabase</li>
+                    <li>Render</li>
+                  </ul>
+
+                  <div class="work-actions">
+                    <a
+                      href="https://namohotelandtravel.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary magnetic"
+                    >
+                      <span>View Project</span>
+                      <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path
+                          d="M5 13L13 5m0 0H6.5M13 5v6.5"
+                          stroke="currentColor"
+                          stroke-width="1.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </a>
+                    <button
+                      type="button"
+                      class="btn btn-ghost magnetic"
+                      data-open-case-study="namo-hotels-travels"
+                    >
+                      View Case Study
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 02 — FUTURE PROJECTS (Honest Upcoming Slot) -->
+            <article class="work-feature work-feature-future reveal-block" aria-labelledby="future-work-title">
+              <div class="future-grid">
+                <div class="future-monolith" aria-hidden="true">
+                  <div class="future-grid-lines"></div>
+                  <div class="future-sheen"></div>
+                  <div class="future-center">
+                    <span class="future-index">02</span>
+                    <span class="future-rule"></span>
+                    <span class="future-label">In Development</span>
+                  </div>
+                  <div class="future-corners">
+                    <span>ARCHIVE / 2026</span>
+                    <span>NEXT COMMISSION</span>
+                  </div>
+                </div>
+
+                <div class="future-copy">
+                  <p class="work-category">Upcoming Work</p>
+                  <h3 class="work-title" id="future-work-title">FUTURE PROJECTS</h3>
+                  <p class="work-desc">
+                    This space is reserved for upcoming digital platforms, 3D web experiences
+                    and custom software collaborations currently taking shape inside the studio.
+                  </p>
+                  <p class="future-note">
+                    No placeholder clients or fabricated case studies — only shipped NEXO X work
+                    enters this archive.
+                  </p>
+                  <div class="work-actions">
+                    <a href="#contact" class="btn btn-ghost magnetic">
+                      <span>Reserve Next Slot</span>
+                      <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                        <path
+                          d="M5 13L13 5m0 0H6.5M13 5v6.5"
+                          stroke="currentColor"
+                          stroke-width="1.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: OUR PROCESS -->
+      <section class="editorial-section process-section" id="process" aria-labelledby="process-title">
+        <div class="editorial-shell">
+          <header class="section-header-split">
+            <div>
+              <p class="eyebrow reveal-block">Our Process</p>
+              <h2 class="editorial-headline process-headline reveal-block" id="process-title">
+                <span>FROM VISION</span>
+                <span class="headline-chrome">TO REALITY.</span>
+              </h2>
+            </div>
+            <p class="editorial-lead section-lead-side reveal-block">
+              Every great digital experience starts with a clear vision and a thoughtful process.
+            </p>
+          </header>
+
+          <div class="process-timeline">
+            <div class="timeline-rail" aria-hidden="true">
+              <div class="timeline-rail-fill"></div>
+            </div>
+
+            <ol class="process-list" aria-label="NEXO X five-stage process">
+              <li class="process-stage reveal-block">
+                <span class="stage-node" aria-hidden="true"></span>
+                <span class="stage-num" aria-hidden="true">01</span>
+                <div class="stage-content">
+                  <span class="stage-eyebrow">01 — Stage</span>
+                  <h3 class="stage-title">DISCOVER</h3>
+                  <p class="stage-desc">
+                    Understand the client's business, goals and requirements.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-stage reveal-block">
+                <span class="stage-node" aria-hidden="true"></span>
+                <span class="stage-num" aria-hidden="true">02</span>
+                <div class="stage-content">
+                  <span class="stage-eyebrow">02 — Stage</span>
+                  <h3 class="stage-title">STRATEGIZE</h3>
+                  <p class="stage-desc">
+                    Define the project direction, structure and technical approach.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-stage reveal-block">
+                <span class="stage-node" aria-hidden="true"></span>
+                <span class="stage-num" aria-hidden="true">03</span>
+                <div class="stage-content">
+                  <span class="stage-eyebrow">03 — Stage</span>
+                  <h3 class="stage-title">DESIGN</h3>
+                  <p class="stage-desc">
+                    Create a distinctive visual identity and user experience.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-stage reveal-block">
+                <span class="stage-node" aria-hidden="true"></span>
+                <span class="stage-num" aria-hidden="true">04</span>
+                <div class="stage-content">
+                  <span class="stage-eyebrow">04 — Stage</span>
+                  <h3 class="stage-title">DEVELOP</h3>
+                  <p class="stage-desc">
+                    Transform the design into a functional, responsive digital product.
+                  </p>
+                </div>
+              </li>
+
+              <li class="process-stage reveal-block">
+                <span class="stage-node" aria-hidden="true"></span>
+                <span class="stage-num" aria-hidden="true">05</span>
+                <div class="stage-content">
+                  <span class="stage-eyebrow">05 — Stage</span>
+                  <h3 class="stage-title">DELIVER</h3>
+                  <p class="stage-desc">
+                    Test, optimize and launch the final experience.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: TECHNOLOGY WE USE -->
+      <section class="editorial-section tech-section" id="technology" aria-labelledby="technology-title">
+        <div class="editorial-shell">
+          <div class="tech-top">
+            <div class="tech-heading">
+              <p class="eyebrow reveal-block">Technology We Use</p>
+              <h2 class="editorial-headline tech-headline reveal-block" id="technology-title">
+                <span>POWERED BY</span>
+                <span class="headline-chrome">TECHNOLOGY.</span>
+              </h2>
+            </div>
+
+            <!-- Subtle 3D metallic geometric prism element -->
+            <div class="tech-visual reveal-block" aria-hidden="true">
+              <div class="chrome-prism" id="chrome-prism">
+                <div class="prism-plane prism-plane-1"></div>
+                <div class="prism-plane prism-plane-2"></div>
+                <div class="prism-plane prism-plane-3"></div>
+                <span class="prism-axis"></span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="tech-matrix" aria-label="Studio technologies">
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">01</span>
+                <span class="tech-status tech-status-active">Active · NEXO X</span>
+              </div>
+              <h3 class="tech-name">Three.js</h3>
+              <p class="tech-role">Interactive WebGL and custom 3D rendering inside this website.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">02</span>
+                <span class="tech-status tech-status-active">Production · Namo Hotels</span>
+              </div>
+              <h3 class="tech-name">Node.js</h3>
+              <p class="tech-role">Server-side JavaScript runtime powering backend services.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">03</span>
+                <span class="tech-status tech-status-active">Production · Namo Hotels</span>
+              </div>
+              <h3 class="tech-name">Express.js</h3>
+              <p class="tech-role">Structured backend API and HTTP routing framework.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">04</span>
+                <span class="tech-status tech-status-active">Production · Namo Hotels</span>
+              </div>
+              <h3 class="tech-name">Supabase</h3>
+              <p class="tech-role">Managed database platform supporting application data.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">05</span>
+                <span class="tech-status">Studio Ecosystem</span>
+              </div>
+              <h3 class="tech-name">Python</h3>
+              <p class="tech-role">Automation, scripting and AI integration workflows.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">06</span>
+                <span class="tech-status">Studio Ecosystem</span>
+              </div>
+              <h3 class="tech-name">AWS</h3>
+              <p class="tech-role">Cloud infrastructure options for scalable deployments.</p>
+            </li>
+
+            <li class="tech-cell tech-spotlight reveal-block">
+              <div class="tech-cell-top">
+                <span class="tech-index">07</span>
+                <span class="tech-status">Studio Ecosystem</span>
+              </div>
+              <h3 class="tech-name">GSAP</h3>
+              <p class="tech-role">Precision motion choreography toolkit for interactive interfaces.</p>
+            </li>
+          </ul>
+
+          <p class="tech-footnote reveal-block">
+            Verification note: <em>Active</em> and <em>Production</em> badges indicate confirmed
+            usage in NEXO X or Namo Hotels &amp; Travels. <em>Studio Ecosystem</em> marks tools
+            within our broader workflow. React / Next.js is intentionally omitted as it is not
+            confirmed in this workspace.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION: WHY NEXO X -->
+      <section class="editorial-section why-section" id="why" aria-labelledby="why-title">
+        <div class="editorial-shell">
+          <header class="why-header">
+            <p class="eyebrow reveal-block">Why NEXO X</p>
+            <h2 class="editorial-headline why-headline reveal-block" id="why-title">
+              <span>WHY SETTLE</span>
+              <span class="headline-chrome">FOR ORDINARY?</span>
+            </h2>
+          </header>
+
+          <div class="why-grid" role="list" aria-label="Reasons to work with NEXO X">
+            <article class="why-item reveal-block" role="listitem">
+              <span class="why-num" aria-hidden="true">01</span>
+              <div class="why-body">
+                <h3 class="why-title">DESIGN WITH PURPOSE</h3>
+                <p class="why-desc">
+                  Every visual decision should serve a clear purpose.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-item reveal-block" role="listitem">
+              <span class="why-num" aria-hidden="true">02</span>
+              <div class="why-body">
+                <h3 class="why-title">TECHNOLOGY MEETS CREATIVITY</h3>
+                <p class="why-desc">
+                  Combining thoughtful design with modern development.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-item reveal-block" role="listitem">
+              <span class="why-num" aria-hidden="true">03</span>
+              <div class="why-body">
+                <h3 class="why-title">BUILT AROUND YOUR BUSINESS</h3>
+                <p class="why-desc">
+                  Digital solutions designed around real business requirements.
+                </p>
+              </div>
+            </article>
+
+            <article class="why-item reveal-block" role="listitem">
+              <span class="why-num" aria-hidden="true">04</span>
+              <div class="why-body">
+                <h3 class="why-title">EXPERIENCE THAT MATTERS</h3>
+                <p class="why-desc">
+                  Focus on usability, performance and meaningful user experiences.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: SCULPTURE / FORM -->
+      <section class="panel panel-right" id="sculpture" aria-labelledby="sculpture-title">
+        <div class="panel-inner reveal-block">
+          <p class="eyebrow">02 / Architecture</p>
+          <h2 class="panel-title" id="sculpture-title">
+            Two continuous ribbons, woven in tension.
+          </h2>
+          <p class="panel-body">
+            Counter-sweeping superellipse blades pass over and beneath each other
+            without touching — opening an interior shadow chamber that shifts its
+            silhouette with every degree of rotation.
+          </p>
+          <dl class="metric-grid">
+            <div class="metric-cell">
+              <dt>Primary Span</dt>
+              <dd>1,840 mm</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Core Clearance</dt>
+              <dd>142 mm</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Helical Twist</dt>
+              <dd>118°</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- SECTION 03: CRAFT / MATERIALITY -->
+      <section class="panel panel-left" id="craft" aria-labelledby="craft-title">
+        <div class="panel-inner reveal-block">
+          <p class="eyebrow">03 / Materiality</p>
+          <h2 class="panel-title" id="craft-title">
+            Black chrome mirrors. Brushed silver breathes.
+          </h2>
+          <p class="panel-body">
+            Vapor-deposited obsidian absorbs ambient spill to hold deep charcoal
+            edges, while hand-grained anisotropic silver catches traveling
+            overhead softboxes as crisp directional ribbons of white light.
+          </p>
+
+          <div class="finish-switcher" role="tablist" aria-label="Surface finish preview">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="finish-btn is-active"
+              data-finish="obsidian-silver"
+            >
+              <span class="finish-swatch swatch-dual" aria-hidden="true"></span>
+              <span>Obsidian &amp; Silver</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="finish-btn"
+              data-finish="black-chrome"
+            >
+              <span class="finish-swatch swatch-obsidian" aria-hidden="true"></span>
+              <span>Pure Black Chrome</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="finish-btn"
+              data-finish="brushed-titanium"
+            >
+              <span class="finish-swatch swatch-silver" aria-hidden="true"></span>
+              <span>Brushed Titanium</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: STUDIO / COMMISSION -->
+      <section class="panel panel-center" id="studio" aria-labelledby="studio-title">
+        <div class="panel-inner reveal-block">
+          <p class="eyebrow">04 / Studio</p>
+          <h2 class="panel-title" id="studio-title">
+            Made to anchor quiet architecture.
+          </h2>
+          <p class="panel-body">
+            Each numbered NEXO X edition is milled, hand-finished, and calibrated
+            under controlled studio optics for private galleries, flagships, and
+            architectural lobbies.
+          </p>
+          <div class="studio-actions">
+            <a href="#contact" class="btn btn-primary magnetic">
+              <span>Start a Project</span>
+            </a>
+            <a href="#hero" class="btn btn-ghost magnetic">Return to Top</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: START A PROJECT / PROJECT ENQUIRY / DIRECT CONTACT -->
+      <section class="editorial-section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="editorial-shell">
+          <div class="contact-hero-row">
+            <div class="contact-hero-copy">
+              <p class="eyebrow reveal-block">Start a Project</p>
+              <h2 class="editorial-headline contact-headline reveal-block" id="contact-title">
+                <span>LET'S BUILD</span>
+                <span>SOMETHING</span>
+                <span class="headline-chrome">EXTRAORDINARY.</span>
+              </h2>
+              <p class="editorial-lead reveal-block">
+                Have an idea, a business or a vision? Let's turn it into a digital experience.
+              </p>
+            </div>
+
+            <!-- Subtle 3D Chrome Contact Visual -->
+            <div class="contact-visual reveal-block" aria-hidden="true">
+              <div class="chrome-contact-orb" id="chrome-contact-orb">
+                <div class="orb-glow"></div>
+                <div class="orb-ring orb-ring-a"></div>
+                <div class="orb-ring orb-ring-b"></div>
+                <div class="orb-sphere"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Direct Contact -->
+            <aside class="direct-contact reveal-block" aria-labelledby="direct-contact-title">
+              <p class="eyebrow">Direct Contact</p>
+              <h3 class="direct-title" id="direct-contact-title">Reach NEXO X directly.</h3>
+              <p class="direct-copy">
+                Prefer a quick conversation before filling out the brief? Reach out by email,
+                WhatsApp, or LinkedIn.
+              </p>
+
+              <a
+                href="https://wa.me/917378269367?text=Hi%20NEXO%20X%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary magnetic direct-cta"
+              >
+                <span>Let's Talk</span>
+                <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 13L13 5m0 0H6.5M13 5v6.5"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+
+              <ul class="contact-links-list" aria-label="Business contact details">
+                <li>
+                  <a href="mailto:senveerraj702@gmail.com" class="contact-link-row">
+                    <span class="contact-link-label">Email</span>
+                    <span class="contact-link-value">senveerraj702@gmail.com</span>
+                    <span class="contact-link-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm0 1 8 6 8-6"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="https://wa.me/917378269367"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link-row"
+                  >
+                    <span class="contact-link-label">WhatsApp</span>
+                    <span class="contact-link-value">+91 7378269367</span>
+                    <span class="contact-link-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 15.7-4.5Z"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M9.4 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6 0l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.4.2.4.4.4.6v.5c0 .3 0 .5-.4.7-.6.3-1.6.5-2.6.1-1.9-.7-3.8-2.6-4.5-4.5-.4-1-.2-2 .1-2.6Z"
+                          stroke="currentColor"
+                          stroke-width="1.15"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/veerraj-sen-811265328/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-link-row"
+                  >
+                    <span class="contact-link-label">LinkedIn</span>
+                    <span class="contact-link-value">Veerraj Sen</span>
+                    <span class="contact-link-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="3.5"
+                          y="3.5"
+                          width="17"
+                          height="17"
+                          rx="3"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                        />
+                        <path
+                          d="M8 10.5V16M8 8v.1M12 16v-3.2c0-1.3.9-2.3 2.2-2.3 1.2 0 1.8.8 1.8 2.3V16"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+
+                <li class="contact-link-row contact-link-static">
+                  <span class="contact-link-label">Location</span>
+                  <span class="contact-link-value">India</span>
+                  <span class="contact-link-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 20s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </span>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Project Enquiry Form -->
+            <div class="enquiry-card reveal-block">
+              <div class="enquiry-head">
+                <p class="eyebrow">Project Enquiry</p>
+                <p class="enquiry-note">Fields marked * are required.</p>
+              </div>
+
+              <form class="enquiry-form" id="enquiry-form" novalidate>
+                <div class="enquiry-row-2">
+                  <div class="field-group">
+                    <label for="enq-name">Full Name *</label>
+                    <input
+                      id="enq-name"
+                      name="fullName"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      required
+                      aria-describedby="err-name"
+                    />
+                    <span class="field-error" id="err-name"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="enq-company">Business / Company Name *</label>
+                    <input
+                      id="enq-company"
+                      name="company"
+                      type="text"
+                      autocomplete="organization"
+                      placeholder="Your company or brand"
+                      required
+                      aria-describedby="err-company"
+                    />
+                    <span class="field-error" id="err-company"></span>
+                  </div>
+                </div>
+
+                <div class="enquiry-row-2">
+                  <div class="field-group">
+                    <label for="enq-email">Email Address *</label>
+                    <input
+                      id="enq-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="you@company.com"
+                      required
+                      aria-describedby="err-email"
+                    />
+                    <span class="field-error" id="err-email"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="enq-whatsapp">WhatsApp Number *</label>
+                    <input
+                      id="enq-whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      placeholder="+91 98765 43210"
+                      required
+                      aria-describedby="err-whatsapp"
+                    />
+                    <span class="field-error" id="err-whatsapp"></span>
+                  </div>
+                </div>
+
+                <div class="enquiry-row-2">
+                  <div class="field-group">
+                    <label for="enq-service">Service Required *</label>
+                    <select id="enq-service" name="service" required aria-describedby="err-service">
+                      <option value="">Select a service</option>
+                      <option value="Website Design & Development">Website Design &amp; Development</option>
+                      <option value="3D Website Experience">3D Website Experience</option>
+                      <option value="E-commerce Development">E-commerce Development</option>
+                      <option value="Digital Marketing">Digital Marketing</option>
+                      <option value="SEO & Branding">SEO &amp; Branding</option>
+                      <option value="AI Solutions">AI Solutions</option>
+                      <option value="Custom Software">Custom Software</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <span class="field-error" id="err-service"></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="enq-budget">Estimated Budget <span class="label-opt">(Optional)</span></label>
+                    <select id="enq-budget" name="budget">
+                      <option value="">Prefer to discuss</option>
+                      <option value="Under ₹50,000 / $600">Under ₹50,000 / $600</option>
+                      <option value="₹50,000 – ₹1,50,000 / $600 – $1,800">₹50,000 – ₹1,50,000 / $600 – $1,800</option>
+                      <option value="₹1,50,000 – ₹5,00,000 / $1,800 – $6,000">₹1,50,000 – ₹5,00,000 / $1,800 – $6,000</option>
+                      <option value="₹5,00,000+ / $6,000+">₹5,00,000+ / $6,000+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="enq-timeline">Project Timeline *</label>
+                  <select id="enq-timeline" name="timeline" required aria-describedby="err-timeline">
+                    <option value="">Select timeline</option>
+                    <option value="Immediate (Within 2 weeks)">Immediate (Within 2 weeks)</option>
+                    <option value="1 – 2 months">1 – 2 months</option>
+                    <option value="2 – 4 months">2 – 4 months</option>
+                    <option value="Flexible / Exploring">Flexible / Exploring</option>
+                  </select>
+                  <span class="field-error" id="err-timeline"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="enq-description">Project Description *</label>
+                  <textarea
+                    id="enq-description"
+                    name="description"
+                    rows="4"
+                    placeholder="Share your goals, key features, or any links that help explain your vision."
+                    required
+                    aria-describedby="err-description"
+                  ></textarea>
+                  <span class="field-error" id="err-description"></span>
+                </div>
+
+                <div class="enquiry-submit-row">
+                  <button type="submit" class="btn btn-primary magnetic enquiry-submit" id="enq-submit">
+                    <span id="enq-submit-label">START MY PROJECT ↗</span>
+                    <span class="btn-spinner" id="enq-spinner" aria-hidden="true" hidden></span>
+                  </button>
+                </div>
+
+                <div class="enquiry-feedback" id="enquiry-feedback" role="status" aria-live="polite" hidden>
+                  <p class="feedback-title" id="feedback-title"></p>
+                  <p class="feedback-body" id="feedback-body"></p>
+                  <div class="feedback-actions" id="feedback-actions" hidden>
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary"
+                      id="fallback-whatsapp-link"
+                    >
+                      Send via WhatsApp ↗
+                    </a>
+                    <a href="#" class="btn btn-ghost" id="fallback-email-link">
+                      Send via Email ↗
+                    </a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="footer">
+      <div class="editorial-shell footer-shell">
+        <div class="footer-top">
+          <div class="footer-headline-block">
+            <p class="eyebrow">Ready When You Are</p>
+            <h2 class="footer-headline">
+              LET'S CREATE
+              <span class="headline-chrome">WHAT'S NEXT.</span>
+            </h2>
+            <a
+              href="https://wa.me/917378269367?text=Hi%20NEXO%20X%2C%20I%27d%20like%20to%20start%20a%20conversation."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary magnetic footer-cta"
+            >
+              <span>Let's Talk</span>
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M5 13L13 5m0 0H6.5M13 5v6.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="footer-columns">
+            <div class="footer-col">
+              <span class="footer-col-label">Navigation</span>
+              <ul class="footer-list">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#works">Works</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <span class="footer-col-label">Direct</span>
+              <ul class="footer-list">
+                <li><a href="mailto:senveerraj702@gmail.com">senveerraj702@gmail.com</a></li>
+                <li>
+                  <a href="https://wa.me/917378269367" target="_blank" rel="noopener noreferrer">
+                    +91 7378269367
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/veerraj-sen-811265328/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li class="footer-location">India</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-wordmark" aria-hidden="true">NEXO <span>X</span></div>
+
+        <div class="footer-bottom">
+          <span class="footer-copyright">© 2026 NEXO X. All Rights Reserved.</span>
+          <div class="footer-legal">
+            <a href="/admin.html" class="legal-link">Admin</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="legal-link" data-open-legal="privacy">
+              Privacy Policy
+            </button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="legal-link" data-open-legal="terms">
+              Terms &amp; Conditions
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Dedicated Case-Study Reader Dialog -->
+    <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-dialog-title">
+      <div class="case-panel">
+        <header class="case-topbar">
+          <div class="case-topbar-left">
+            <span class="case-index" id="case-index">01</span>
+            <span class="case-cat" id="case-category">Travel &amp; Hospitality Website</span>
+          </div>
+          <button
+            type="button"
+            class="dialog-close"
+            id="close-case-dialog"
+            aria-label="Close case study"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 3.5l9 9m0-9l-9 9"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <div class="case-scroll-body">
+          <div class="case-hero-head">
+            <h2 class="case-title" id="case-dialog-title">NAMO HOTELS &amp; TRAVELS</h2>
+            <p class="case-lead" id="case-lead"></p>
+          </div>
+
+          <figure class="case-figure">
+            <img id="case-hero-img" src="" alt="" />
+            <figcaption id="case-img-caption"></figcaption>
+          </figure>
+
+          <div class="case-columns">
+            <div class="case-chapter">
+              <span class="spec-key">01 / Overview</span>
+              <p id="case-overview"></p>
+            </div>
+            <div class="case-chapter">
+              <span class="spec-key">02 / Challenge</span>
+              <p id="case-challenge"></p>
+            </div>
+            <div class="case-chapter">
+              <span class="spec-key">03 / Our Approach</span>
+              <p id="case-approach"></p>
+            </div>
+            <div class="case-chapter">
+              <span class="spec-key">04 / Solution</span>
+              <p id="case-solution"></p>
+            </div>
+          </div>
+
+          <div class="case-arch-block">
+            <span class="spec-key">System Architecture</span>
+            <dl class="case-arch-grid" id="case-arch-grid"></dl>
+          </div>
+
+          <div class="case-footer-grid">
+            <div class="case-chapter">
+              <span class="spec-key">05 / Technologies Used</span>
+              <ul class="work-tech-list" id="case-tech-list"></ul>
+            </div>
+            <div class="case-chapter">
+              <span class="spec-key">06 / Final Outcome</span>
+              <p id="case-outcome"></p>
+            </div>
+          </div>
+
+          <div class="case-cta-bar">
+            <a
+              id="case-live-link"
+              class="btn btn-primary magnetic"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span>Visit Live Project</span>
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M5 13L13 5m0 0H6.5M13 5v6.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-ghost magnetic" id="case-inquire-btn">
+              Start a Similar Project
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Minimal floating cursor pill for portfolio previews -->
+    <div class="cursor-pill" id="cursor-pill" aria-hidden="true">CASE STUDY</div>
+
+    <!-- Legal Information Dialog (Privacy Policy & Terms & Conditions) -->
+    <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="legal-dialog-title">
+      <div class="dialog-panel legal-panel">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow" id="legal-eyebrow">Legal</p>
+            <h2 class="dialog-title" id="legal-dialog-title">Privacy Policy</h2>
+          </div>
+          <button
+            type="button"
+            class="dialog-close"
+            id="close-legal-dialog"
+            aria-label="Close legal document"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 3.5l9 9m0-9l-9 9"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="legal-body" id="legal-body"></div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
