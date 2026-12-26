@@ -549,9 +549,10 @@ const isDirectRun =
 
 if (isDirectRun) {
   const port = Number(process.env.PORT) || 4000;
+  const host = '0.0.0.0';
   const app = createApp();
-  app.listen(port, () => {
-    console.log(`NEXO X API listening on http://localhost:${port}`);
+  app.listen(port, host, () => {
+    console.log(`NEXO X API listening on http://${host}:${port}`);
   });
 }
 
