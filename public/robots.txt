@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /api/
 
-# Update the host below once the final production domain is live.
-Sitemap: /sitemap.xml
-
+Sitemap: https://nexox.in/sitemap.xml

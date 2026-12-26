@@ -13,12 +13,12 @@ export const PROJECTS = [
     shortDescription:
       'A digital platform designed to showcase hospitality and travel services with a modern user experience.',
     previewNote: 'Editorial architectural preview — replaceable with live screenshots',
-    heroImage: '/projects/namo-hotels-suite.jpg',
-    secondaryImage: '/projects/namo-hotels-suite.jpg',
+    heroImage: '/projects/namo-hotels-travels-hospitality-suite.jpg',
+    secondaryImage: '/projects/namo-hotels-travels-hospitality-suite.jpg',
     gallery: [
       {
-        src: '/projects/namo-hotels-suite.jpg',
-        alt: 'Namo Hotels & Travels minimalist dark stone suite interior overlooking misty mountains',
+        src: '/projects/namo-hotels-travels-hospitality-suite.jpg',
+        alt: 'Namo Hotels & Travels minimalist dark stone boutique suite overlooking misty mountains',
         caption: '01 — Hospitality suite & tranquil destination atmosphere',
       },
     ],
