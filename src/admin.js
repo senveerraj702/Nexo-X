@@ -1,6 +1,9 @@
 import './admin.css';
 
-const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_BASE || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
 const STATUSES = ['New', 'Contacted', 'In Progress', 'Completed'];
 
 const configBanner = document.getElementById('config-banner');

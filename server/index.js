@@ -145,7 +145,7 @@ export function createApp(env = process.env) {
   const isProd = env.NODE_ENV === 'production';
   const allowedOrigins = (env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
     .split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   const supabaseUrl = (env.SUPABASE_URL || '').trim();
@@ -170,8 +170,9 @@ export function createApp(env = process.env) {
   app.use(
     cors({
       origin(origin, cb) {
-        if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-        return cb(new Error('Origin not allowed by CORS'));
+        const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
+        if (!cleanOrigin || allowedOrigins.includes(cleanOrigin)) return cb(null, true);
+        return cb(null, false);
       },
       credentials: true,
     })
@@ -220,7 +221,99 @@ export function createApp(env = process.env) {
     });
   });
 
-  // Public Enquiry Submission
+  // Helper: Reliable async email notification with retry + truthful DB status tracking
+  const dispatchNotificationWithRetry = async ({ insertedId, createdAt, input, normalizedEmail }) => {
+    let notificationSent = false;
+    let notificationError = null;
+
+    if (!resend) {
+      notificationError = 'RESEND_API_KEY is not configured on the server.';
+    } else {
+      const textBody = [
+        `New Project Enquiry — NEXO X`,
+        ``,
+        `ID: ${insertedId}`,
+        `Submitted: ${createdAt}`,
+        `Name: ${input.fullName}`,
+        `Company: ${input.company}`,
+        `Email: ${normalizedEmail}`,
+        `Phone / WhatsApp: ${input.whatsapp}`,
+        `Service: ${input.service}`,
+        `Budget: ${input.budget || 'Not specified'}`,
+        `Timeline: ${input.timeline}`,
+        ``,
+        `Description:`,
+        input.description,
+      ].join('\n');
+
+      const htmlBody = `
+        <div style="background:#050507;color:#f4f5f7;font-family:'DM Sans',Inter,Arial,sans-serif;padding:32px;border:1px solid #222;border-radius:12px;max-width:600px;">
+          <p style="font-size:12px;font-weight:500;color:#9ea5b2;margin:0 0 8px;">NEXO X · New Enquiry</p>
+          <h2 style="margin:0 0 20px;font-weight:600;color:#ffffff;">${escapeHtml(input.company)} — ${escapeHtml(input.service)}</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Name</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.fullName)}</td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Company</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.company)}</td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Email</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;"><a href="mailto:${escapeHtml(normalizedEmail)}" style="color:#d8dce3;">${escapeHtml(normalizedEmail)}</a></td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">WhatsApp</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.whatsapp)}</td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Service</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.service)}</td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Budget</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.budget || 'Not specified')}</td></tr>
+            <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Timeline</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.timeline)}</td></tr>
+          </table>
+          <p style="font-size:12px;font-weight:500;color:#9ea5b2;margin:22px 0 8px;">Project Description</p>
+          <p style="margin:0;line-height:1.65;color:#dfe3ea;white-space:pre-wrap;">${escapeHtml(input.description)}</p>
+        </div>
+      `;
+
+      const maxAttempts = 2;
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+          const { error: sendErr } = await resend.emails.send({
+            from: emailFrom,
+            to: [notificationTo],
+            replyTo: normalizedEmail,
+            subject: `New NEXO X Enquiry — ${input.company} (${input.service})`,
+            text: textBody,
+            html: htmlBody,
+          });
+          if (!sendErr) {
+            notificationSent = true;
+            notificationError = null;
+            break;
+          }
+          notificationError = sendErr.message || 'Email provider rejected the message.';
+          console.error(`[email:attempt-${attempt}]`, notificationError);
+        } catch (emailErr) {
+          notificationError = emailErr?.message || 'Unexpected email delivery error.';
+          console.error(`[email:attempt-${attempt}]`, notificationError);
+        }
+
+        if (attempt < maxAttempts) {
+          await new Promise((r) => setTimeout(r, 750 * attempt));
+        }
+      }
+    }
+
+    try {
+      const { error: updErr } = await supabase
+        .from('enquiries')
+        .update({
+          notification_sent: notificationSent,
+          notification_error: notificationError,
+        })
+        .eq('id', insertedId);
+      if (updErr) {
+        console.error('[email:status-update]', updErr.message);
+      }
+    } catch (err) {
+      console.error('[email:status-update:exception]', err?.message || err);
+    }
+
+    if (!notificationSent && notificationError) {
+      console.error(`[email:notification:failed] id=${insertedId} reason=${notificationError}`);
+    }
+  };
+
+  // Public Enquiry Submission (Fast DB-first path + async email notification)
   app.post('/api/enquiries', submitLimiter, async (req, res) => {
     if (!supabase) {
       return res.status(503).json({
@@ -241,45 +334,32 @@ export function createApp(env = process.env) {
 
     const input = parsed.data;
     const normalizedEmail = input.email.toLowerCase();
+    const tStart = performance.now();
 
     try {
-      // Duplicate check #1: Idempotency key
-      if (input.idempotencyKey) {
-        const { data: existingKey } = await supabase
+      // Only perform a pre-SELECT duplicate check when no idempotencyKey is supplied;
+      // browser submissions carry a unique idempotencyKey enforced atomically by Postgres UNIQUE (23505).
+      if (!input.idempotencyKey) {
+        const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+        const { data: recentMatch } = await supabase
           .from('enquiries')
-          .select('id, created_at, notification_sent')
-          .eq('idempotency_key', input.idempotencyKey)
-          .maybeSingle();
-        if (existingKey) {
+          .select('id')
+          .ilike('email', normalizedEmail)
+          .eq('service', input.service)
+          .eq('description', input.description)
+          .gte('created_at', twoMinutesAgo)
+          .limit(1);
+
+        if (recentMatch && recentMatch.length > 0) {
           return res.status(409).json({
             ok: false,
             code: 'DUPLICATE_ENQUIRY',
-            message: 'This enquiry has already been submitted.',
-            id: existingKey.id,
+            message: 'A matching enquiry was just submitted. Please wait before resending.',
           });
         }
       }
 
-      // Duplicate check #2: Identical email + service + description inside 2 minutes
-      const twoMinutesAgo = new Date(Date.now() - 2 * 60 * 1000).toISOString();
-      const { data: recentMatch } = await supabase
-        .from('enquiries')
-        .select('id')
-        .ilike('email', normalizedEmail)
-        .eq('service', input.service)
-        .eq('description', input.description)
-        .gte('created_at', twoMinutesAgo)
-        .limit(1);
-
-      if (recentMatch && recentMatch.length > 0) {
-        return res.status(409).json({
-          ok: false,
-          code: 'DUPLICATE_ENQUIRY',
-          message: 'A matching enquiry was just submitted. Please wait before resending.',
-        });
-      }
-
-      // Save to Supabase first (only report success after DB insert succeeds!)
+      // Single atomic Supabase INSERT on the critical path
       const { data: inserted, error: insertError } = await supabase
         .from('enquiries')
         .insert({
@@ -298,12 +378,15 @@ export function createApp(env = process.env) {
         .select('id, created_at, status')
         .single();
 
+      const dbMs = Number((performance.now() - tStart).toFixed(1));
+      res.setHeader('Server-Timing', `db;dur=${dbMs}`);
+
       if (insertError) {
         if (insertError.code === '23505') {
           return res.status(409).json({
             ok: false,
             code: 'DUPLICATE_ENQUIRY',
-            message: 'This enquiry has already been submitted.',
+            message: 'This enquiry has already been saved.',
           });
         }
         console.error('[supabase:insert]', insertError.message);
@@ -313,86 +396,27 @@ export function createApp(env = process.env) {
         });
       }
 
-      // Send email notification to senveerraj702@gmail.com (truthfully tracked!)
-      let notificationSent = false;
-      let notificationError = null;
-
-      if (!resend) {
-        notificationError = 'RESEND_API_KEY is not configured on the server.';
-      } else {
-        try {
-          const textBody = [
-            `New Project Enquiry — NEXO X`,
-            ``,
-            `ID: ${inserted.id}`,
-            `Submitted: ${inserted.created_at}`,
-            `Name: ${input.fullName}`,
-            `Company: ${input.company}`,
-            `Email: ${normalizedEmail}`,
-            `Phone / WhatsApp: ${input.whatsapp}`,
-            `Service: ${input.service}`,
-            `Budget: ${input.budget || 'Not specified'}`,
-            `Timeline: ${input.timeline}`,
-            ``,
-            `Description:`,
-            input.description,
-          ].join('\n');
-
-          const htmlBody = `
-            <div style="background:#050507;color:#f4f5f7;font-family:Inter,Arial,sans-serif;padding:32px;border:1px solid #222;border-radius:12px;max-width:600px;">
-              <p style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#8e94a0;margin:0 0 8px;">NEXO X · New Enquiry</p>
-              <h2 style="margin:0 0 20px;font-weight:500;color:#ffffff;">${escapeHtml(input.company)} — ${escapeHtml(input.service)}</h2>
-              <table style="width:100%;border-collapse:collapse;font-size:14px;">
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Name</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.fullName)}</td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Company</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.company)}</td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Email</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;"><a href="mailto:${escapeHtml(normalizedEmail)}" style="color:#d8dce3;">${escapeHtml(normalizedEmail)}</a></td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">WhatsApp</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.whatsapp)}</td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Service</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.service)}</td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Budget</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.budget || 'Not specified')}</td></tr>
-                <tr><td style="padding:8px 0;color:#8e94a0;border-bottom:1px solid #1a1d24;">Timeline</td><td style="padding:8px 0;color:#f4f5f7;border-bottom:1px solid #1a1d24;">${escapeHtml(input.timeline)}</td></tr>
-              </table>
-              <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#8e94a0;margin:22px 0 8px;">Project Description</p>
-              <p style="margin:0;line-height:1.65;color:#dfe3ea;white-space:pre-wrap;">${escapeHtml(input.description)}</p>
-            </div>
-          `;
-
-          const { error: sendErr } = await resend.emails.send({
-            from: emailFrom,
-            to: [notificationTo],
-            replyTo: normalizedEmail,
-            subject: `New NEXO X Enquiry — ${input.company} (${input.service})`,
-            text: textBody,
-            html: htmlBody,
-          });
-
-          if (sendErr) {
-            notificationError = sendErr.message || 'Email provider rejected the message.';
-            console.error('[resend:send]', notificationError);
-          } else {
-            notificationSent = true;
-          }
-        } catch (emailErr) {
-          notificationError = emailErr?.message || 'Unexpected email delivery error.';
-          console.error('[resend:exception]', notificationError);
-        }
-      }
-
-      // Persist truthful email notification status back to Supabase
-      await supabase
-        .from('enquiries')
-        .update({
-          notification_sent: notificationSent,
-          notification_error: notificationError,
-        })
-        .eq('id', inserted.id);
-
-      return res.status(201).json({
+      // Return HTTP 201 immediately after Supabase confirms save!
+      res.status(201).json({
         ok: true,
         id: inserted.id,
         status: inserted.status,
         createdAt: inserted.created_at,
-        notificationSent,
+        notificationQueued: Boolean(resend),
+        notificationSent: false,
+        dbMs,
       });
+
+      // Dispatch email notification asynchronously with retry + DB error logging
+      setImmediate(() => {
+        dispatchNotificationWithRetry({
+          insertedId: inserted.id,
+          createdAt: inserted.created_at,
+          input,
+          normalizedEmail,
+        });
+      });
+      return undefined;
     } catch (err) {
       console.error('[enquiries:post]', err?.message || err);
       return res.status(500).json({
@@ -417,7 +441,7 @@ export function createApp(env = process.env) {
     const token = signSessionToken(sessionSecret);
     res.cookie(SESSION_COOKIE, token, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isProd ? 'none' : 'lax',
       secure: isProd,
       maxAge: SESSION_TTL_MS,
       path: '/',
@@ -426,7 +450,12 @@ export function createApp(env = process.env) {
   });
 
   app.post('/api/admin/logout', (_req, res) => {
-    res.clearCookie(SESSION_COOKIE, { path: '/' });
+    res.clearCookie(SESSION_COOKIE, {
+      httpOnly: true,
+      sameSite: isProd ? 'none' : 'lax',
+      secure: isProd,
+      path: '/',
+    });
     res.json({ ok: true });
   });
 
@@ -537,6 +566,14 @@ export function createApp(env = process.env) {
       return res.status(500).json({ ok: false, message: 'Failed to delete enquiry.' });
     }
     return res.json({ ok: true });
+  });
+
+  // Explicit JSON 404 for unknown API paths (avoids confusing HTML error responses)
+  app.use('/api', (req, res) => {
+    res.status(404).json({
+      ok: false,
+      message: `API route not found: ${req.method} ${req.originalUrl}`,
+    });
   });
 
   return app;

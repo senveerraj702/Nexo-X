@@ -467,10 +467,14 @@ if (supportsHover && !reducedMotion.matches) {
 // ============================================================================
 // Project Enquiry Form — Validation, Duplicate-Submit Guard & Honest Backend
 // ============================================================================
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
 const ENQUIRY_ENDPOINT = (
-  import.meta.env.VITE_ENQUIRY_ENDPOINT ||
-  `${(import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')}/api/enquiries`
-).trim();
+  (import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim() ||
+  `${RAW_API_BASE}/api/enquiries`
+);
 const BUSINESS_EMAIL = 'senveerraj702@gmail.com';
 const BUSINESS_WHATSAPP = '917378269367';
 
@@ -554,10 +558,20 @@ const showFeedback = ({ variant, title, body, directPayload = null }) => {
 
 const setLoading = (loading) => {
   isSubmitting = loading;
-  if (enqSubmitBtn) enqSubmitBtn.disabled = loading;
-  if (enqSubmitLabel) enqSubmitLabel.textContent = loading ? 'SENDING ENQUIRY…' : 'START MY PROJECT ↗';
+  if (enqSubmitBtn) {
+    enqSubmitBtn.disabled = loading;
+    enqSubmitBtn.setAttribute('aria-busy', String(loading));
+    enqSubmitBtn.classList.toggle('is-sending', loading);
+  }
+  if (enqSubmitLabel) enqSubmitLabel.textContent = loading ? 'SENDING...' : 'START MY PROJECT ↗';
   if (enqSpinner) enqSpinner.hidden = !loading;
 };
+
+document.getElementById('retry-enquiry-btn')?.addEventListener('click', () => {
+  if (!isSubmitting) {
+    enquiryForm?.requestSubmit();
+  }
+});
 
 enquiryForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -621,15 +635,22 @@ enquiryForm?.addEventListener('submit', async (e) => {
     }
 
     if (!response.ok || !bodyJson?.ok || !bodyJson?.id) {
-      const detail =
-        bodyJson?.message ||
-        `Enquiry server returned status ${response.status}. Confirm the Express backend and Supabase are configured.`;
+      const isMissingProdEnv =
+        response.status === 404 &&
+        !RAW_API_BASE &&
+        !(import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim() &&
+        !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+      const detail = isMissingProdEnv
+        ? 'Frontend VITE_API_BASE is not set for this deployment, so the form called /api/enquiries on the frontend host (404). Set VITE_API_BASE to your Render backend URL and redeploy.'
+        : bodyJson?.message ||
+          `Enquiry server returned status ${response.status} from ${ENQUIRY_ENDPOINT}.`;
       throw new Error(detail);
     }
 
-    const emailNote = bodyJson.notificationSent
-      ? ' An email notification has been dispatched to NEXO X.'
-      : ' Your brief is saved safely in our database (email notification is pending server email configuration).';
+    const emailNote = bodyJson.notificationQueued
+      ? ' Our team is being notified by email.'
+      : ' Your brief is saved safely in our database (email notifications are not configured on the server yet).';
 
     showFeedback({
       variant: 'is-success',

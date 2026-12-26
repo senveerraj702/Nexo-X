@@ -7,9 +7,9 @@
   --ink: #f4f5f7;
   --ink-soft: rgba(244, 245, 247, 0.68);
   --ink-muted: rgba(244, 245, 247, 0.44);
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'General Sans', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Sans', system-ui, sans-serif;
 }
 
 *,
@@ -74,7 +74,7 @@ select {
 }
 
 .adm-brand strong {
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-soft);
 }
 
@@ -116,7 +116,7 @@ select {
   margin: 0 0 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -213,7 +213,7 @@ select {
 .adm-label {
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -534,3 +534,82 @@ select {
   }
 }
 
+
+/* ==========================================================================
+   Admin Typography Alignment — General Sans + DM Sans (400–700)
+   ========================================================================== */
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.adm-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.adm-brand strong {
+  font-weight: 500;
+}
+
+.adm-tag,
+.adm-eyebrow,
+.adm-label,
+.adm-stat-label,
+.adm-table th,
+.adm-filter,
+.adm-pill,
+.adm-ghost-link,
+.adm-detail-grid dt {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.adm-eyebrow,
+.adm-label,
+.adm-stat-label {
+  font-size: 0.8rem;
+}
+
+.adm-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(244, 245, 247, 0.62);
+}
+
+.adm-login-title,
+.adm-dash-title,
+.adm-dialog-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.adm-stat-val {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.adm-btn {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.adm-status-select {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.adm-form-error,
+.adm-feedback {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+}
