@@ -374,37 +374,177 @@ main {
 .hero-content {
   margin-top: auto;
   margin-bottom: auto;
-  max-width: 31rem;
-  padding: 1.5rem 0;
+  max-width: 38rem;
+  padding: 2rem 0 1rem;
+}
+
+.hero-brand-eyebrow {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--chrome);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-brand-eyebrow::after {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.32);
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.6rem, 9.2vw, 7.6rem);
+  font-size: clamp(2.85rem, 5.7vw, 5.15rem);
   font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   display: flex;
-  align-items: baseline;
-  gap: 0.22em;
+  flex-direction: column;
 }
 
 .title-accent {
-  font-weight: 200;
-  background: linear-gradient(160deg, #ffffff 12%, #a6acb8 52%, #505561 95%);
+  font-weight: 300;
+  background: linear-gradient(125deg, #ffffff 8%, #c7cdd8 44%, #6a707e 88%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .hero-subtitle {
-  margin: 1.65rem 0 2.15rem;
-  max-width: 26rem;
-  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  margin: 1.65rem 0 2.35rem;
+  max-width: 31rem;
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   Studio Introduction Band (Below Hero -> Transition into Services)
+   ========================================================================== */
+
+.intro-band {
+  position: relative;
+  padding: clamp(3.5rem, 7vh, 5.25rem) var(--gutter);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 3, 5, 0.56) 0%,
+    rgba(6, 7, 10, 0.78) 50%,
+    rgba(3, 3, 5, 0.34) 100%
+  );
+  backdrop-filter: blur(10px);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.intro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.3s ease;
+}
+
+.intro-item:hover {
+  border-top-color: rgba(255, 255, 255, 0.45);
+}
+
+.intro-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.45vw, 1.26rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.intro-desc {
+  margin: 0;
+  font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.62;
   color: var(--ink-soft);
+  max-width: 22rem;
+}
+
+.intro-transition {
+  margin-top: clamp(2.25rem, 4.5vh, 3.25rem);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.intro-transition-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.2));
+}
+
+.intro-services-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chrome);
+  white-space: nowrap;
+  transition: color 0.22s ease, gap 0.28s var(--ease-out);
+}
+
+.intro-services-link:hover {
+  color: #ffffff;
+  gap: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .hero-bottom {
+    justify-content: flex-start;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .intro-transition {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .intro-transition-line {
+    width: 100%;
+  }
 }
 
 .hero-actions {

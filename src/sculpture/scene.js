@@ -101,42 +101,36 @@ function smoothstep(t) {
 function sampleScrollPose(progress, isCompact) {
   const stops = isCompact
     ? [
-        // Hero: centered above copy (preserved)
-        { p: 0.0, x: 0.0, y: 0.86, z: -0.6, s: 0.78, rx: 0.06, ry: -0.32, rz: 0.05 },
-        // About section: subtle deep background drift
-        { p: 0.14, x: 0.15, y: 0.72, z: -1.65, s: 0.68, rx: 0.14, ry: 0.34, rz: -0.04 },
-        // Services section: slow lateral counterbalance
-        { p: 0.28, x: -0.1, y: 0.65, z: -1.8, s: 0.66, rx: -0.08, ry: 0.88, rz: 0.04 },
-        // Works section: receding quiet silhouette
-        { p: 0.44, x: 0.12, y: 0.62, z: -2.0, s: 0.62, rx: 0.1, ry: 1.38, rz: -0.03 },
-        // Process, Tech & Why: calm ambient metallic depth
-        { p: 0.62, x: -0.08, y: 0.72, z: -1.9, s: 0.64, rx: -0.06, ry: 1.94, rz: 0.04 },
-        // Sculpture section: pulled higher & rotated to reveal weave
-        { p: 0.78, x: 0.0, y: 1.05, z: -0.9, s: 0.72, rx: 0.18, ry: 2.38, rz: -0.06 },
-        // Craft section: closer macro inspection
-        { p: 0.9, x: 0.06, y: 0.95, z: 0.45, s: 0.9, rx: -0.1, ry: 2.84, rz: 0.08 },
-        // Studio section: centered architectural plinth framing
-        { p: 1.0, x: 0.0, y: 0.88, z: -1.1, s: 0.7, rx: 0.04, ry: 3.16, rz: 0.0 },
+        // Hero: signature 3D X sculpture framed cleanly above copy
+        { p: 0.0, x: 0.0, y: 0.92, z: -0.65, s: 0.76, rx: 0.06, ry: -0.32, rz: 0.05 },
+        // Intro & About: subtle deep ambient silhouette behind typography
+        { p: 0.18, x: 0.14, y: 0.72, z: -1.7, s: 0.66, rx: 0.14, ry: 0.36, rz: -0.04 },
+        // Services: calm counterbalance
+        { p: 0.36, x: -0.1, y: 0.65, z: -1.85, s: 0.64, rx: -0.08, ry: 1.02, rz: 0.04 },
+        // Works: receding quiet shadow anchor
+        { p: 0.56, x: 0.12, y: 0.62, z: -2.05, s: 0.6, rx: 0.1, ry: 1.62, rz: -0.03 },
+        // Process, Tech & Why
+        { p: 0.78, x: -0.08, y: 0.72, z: -1.9, s: 0.64, rx: -0.06, ry: 2.38, rz: 0.04 },
+        // Contact: calm centered presence behind enquiry form
+        { p: 1.0, x: 0.0, y: 0.85, z: -1.75, s: 0.68, rx: 0.05, ry: 3.14, rz: 0.0 },
       ]
     : [
-        // Hero: monumental presence right-of-center framing hero typography (preserved)
-        { p: 0.0, x: 1.48, y: 0.08, z: 0.15, s: 1.12, rx: 0.08, ry: -0.32, rz: 0.05 },
-        // About section: pull gently deeper right-of-center
-        { p: 0.12, x: 1.85, y: 0.12, z: -1.45, s: 0.92, rx: 0.14, ry: 0.28, rz: -0.04 },
+        // Hero: signature 3D X sculpture balanced right-of-center beside studio headline
+        { p: 0.0, x: 1.68, y: 0.08, z: 0.15, s: 1.08, rx: 0.08, ry: -0.32, rz: 0.05 },
+        // Intro band: glide gently deeper & centered-right as disciplines introduce services
+        { p: 0.12, x: 1.92, y: 0.12, z: -1.15, s: 0.92, rx: 0.12, ry: 0.18, rz: -0.02 },
+        // About section: pull deeper right-of-center
+        { p: 0.25, x: 1.85, y: 0.12, z: -1.65, s: 0.88, rx: 0.14, ry: 0.64, rz: -0.04 },
         // Services section: calm suspended silhouette on far left
-        { p: 0.26, x: -2.15, y: 0.02, z: -1.6, s: 0.88, rx: -0.08, ry: 0.82, rz: 0.05 },
+        { p: 0.42, x: -2.2, y: 0.02, z: -1.75, s: 0.86, rx: -0.08, ry: 1.18, rz: 0.05 },
         // Works section: subtle deep anchor behind Selected Works
-        { p: 0.42, x: 1.95, y: 0.04, z: -2.05, s: 0.8, rx: 0.08, ry: 1.28, rz: -0.04 },
+        { p: 0.58, x: 2.05, y: 0.04, z: -2.15, s: 0.78, rx: 0.08, ry: 1.68, rz: -0.04 },
         // Process section: balanced left horizon drift
-        { p: 0.56, x: -1.9, y: 0.12, z: -1.85, s: 0.84, rx: -0.1, ry: 1.72, rz: 0.04 },
+        { p: 0.72, x: -1.95, y: 0.12, z: -1.95, s: 0.82, rx: -0.1, ry: 2.18, rz: 0.04 },
         // Technology & Why sections: quiet deep architectural centerpiece
-        { p: 0.68, x: 0.2, y: 0.06, z: -2.25, s: 0.76, rx: 0.12, ry: 2.08, rz: -0.03 },
-        // Sculpture section: glide smoothly left, reveal deep 3D interlocking weave
-        { p: 0.8, x: -1.78, y: 0.06, z: -0.25, s: 0.98, rx: 0.22, ry: 2.42, rz: -0.08 },
-        // Craft section: drift right, push in slightly for macro metallic inspection
-        { p: 0.91, x: 1.62, y: -0.02, z: 1.25, s: 1.16, rx: -0.12, ry: 2.86, rz: 0.09 },
-        // Studio section: serene elevated center composition above studio card
-        { p: 1.0, x: 0.0, y: 0.88, z: -0.95, s: 0.78, rx: 0.05, ry: 3.16, rz: 0.0 },
+        { p: 0.86, x: 0.25, y: 0.06, z: -2.3, s: 0.74, rx: 0.12, ry: 2.66, rz: -0.03 },
+        // Contact section: serene elevated background centerpiece
+        { p: 1.0, x: 0.0, y: 0.35, z: -1.85, s: 0.84, rx: 0.04, ry: 3.16, rz: 0.0 },
       ];
 
   const clamped = clamp(progress, 0, 1);

@@ -4,17 +4,10 @@ import { PROJECTS } from './data/projects.js';
 
 const canvas = document.getElementById('nexo-canvas');
 const fallback = document.getElementById('canvas-fallback');
-const telemetryAngle = document.getElementById('telemetry-angle');
 const motionToggle = document.getElementById('motion-toggle');
 const motionLabel = document.getElementById('motion-label');
 const header = document.getElementById('site-header');
 const progressBar = document.getElementById('scroll-progress-bar');
-
-const formatDeg = (deg) => {
-  const normalized = ((deg + 180) % 360 + 360) % 360 - 180;
-  const sign = normalized < 0 ? '-' : '';
-  return `${sign}${Math.abs(normalized).toFixed(1).padStart(4, '0')}°`;
-};
 
 const pageLoader = document.getElementById('page-loader');
 let loaderDone = false;
@@ -25,14 +18,9 @@ const dismissLoader = () => {
 };
 window.setTimeout(dismissLoader, 1800);
 
-// Initialize 3D NEXO X sculpture scene
+// Initialize 3D NEXO X signature sculpture scene
 const controller = initNexoScene({
   canvas,
-  onTelemetry(yaw, pitch) {
-    if (telemetryAngle) {
-      telemetryAngle.textContent = `${formatDeg(yaw)} / ${formatDeg(pitch)}`;
-    }
-  },
   onReady() {
     window.setTimeout(dismissLoader, 160);
   },
