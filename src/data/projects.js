@@ -12,14 +12,14 @@ export const PROJECTS = [
     category: 'Travel & Hospitality Website',
     shortDescription:
       'A digital platform designed to showcase hospitality and travel services with a modern user experience.',
-    previewNote: 'Editorial architectural preview — replaceable with live screenshots',
-    heroImage: '/projects/namo-hotels-travels-hospitality-suite.jpg',
-    secondaryImage: '/projects/namo-hotels-travels-hospitality-suite.jpg',
+    previewNote: 'Live property photography — The Kushal Bagh Palace',
+    heroImage: 'https://www.namohotelandtravel.com/images/kushal-bagh-palace.jpg',
+    secondaryImage: 'https://www.namohotelandtravel.com/images/kushal-bagh-palace.jpg',
     gallery: [
       {
-        src: '/projects/namo-hotels-travels-hospitality-suite.jpg',
-        alt: 'Namo Hotels & Travels minimalist dark stone boutique suite overlooking misty mountains',
-        caption: '01 — Hospitality suite & tranquil destination atmosphere',
+        src: 'https://www.namohotelandtravel.com/images/kushal-bagh-palace.jpg',
+        alt: 'The Kushal Bagh Palace by Namo Hotels & Travels illuminated at twilight with pool reflection',
+        caption: '01 — The Kushal Bagh Palace, flagship property from namohotelandtravel.com',
       },
     ],
     liveUrl: 'https://namohotelandtravel.com',

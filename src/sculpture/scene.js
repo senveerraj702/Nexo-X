@@ -107,8 +107,8 @@ function sampleScrollPose(progress, isCompact) {
         { p: 0.18, x: 0.14, y: 0.72, z: -1.7, s: 0.66, rx: 0.14, ry: 0.36, rz: -0.04 },
         // Services: calm counterbalance
         { p: 0.36, x: -0.1, y: 0.65, z: -1.85, s: 0.64, rx: -0.08, ry: 1.02, rz: 0.04 },
-        // Works: receding quiet shadow anchor
-        { p: 0.56, x: 0.12, y: 0.62, z: -2.05, s: 0.6, rx: 0.1, ry: 1.62, rz: -0.03 },
+        // Works: tucked deep and subtle so it never distracts behind project cards
+        { p: 0.56, x: 0.0, y: 0.72, z: -4.4, s: 0.36, rx: 0.08, ry: 1.62, rz: 0.0 },
         // Process, Tech & Why
         { p: 0.78, x: -0.08, y: 0.72, z: -1.9, s: 0.64, rx: -0.06, ry: 2.38, rz: 0.04 },
         // Contact: calm centered presence behind enquiry form
@@ -123,8 +123,8 @@ function sampleScrollPose(progress, isCompact) {
         { p: 0.25, x: 1.85, y: 0.12, z: -1.65, s: 0.88, rx: 0.14, ry: 0.64, rz: -0.04 },
         // Services section: calm suspended silhouette on far left
         { p: 0.42, x: -2.2, y: 0.02, z: -1.75, s: 0.86, rx: -0.08, ry: 1.18, rz: 0.05 },
-        // Works section: subtle deep anchor behind Selected Works
-        { p: 0.58, x: 2.05, y: 0.04, z: -2.15, s: 0.78, rx: 0.08, ry: 1.68, rz: -0.04 },
+        // Works section: tucked deep and subtle so it never distracts behind project cards
+        { p: 0.58, x: 0.0, y: 0.1, z: -4.6, s: 0.38, rx: 0.06, ry: 1.68, rz: 0.0 },
         // Process section: balanced left horizon drift
         { p: 0.72, x: -1.95, y: 0.12, z: -1.95, s: 0.82, rx: -0.1, ry: 2.18, rz: 0.04 },
         // Technology & Why sections: quiet deep architectural centerpiece
